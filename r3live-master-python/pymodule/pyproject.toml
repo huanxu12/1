@@ -1,0 +1,8 @@
+[build-system]
+requires=["scikit-build-core","pybind11","ninja","cmake"]
+build-backend="scikit_build_core.build"
+
+[project]
+name="r3live_core"
+version="0.0.0"
+

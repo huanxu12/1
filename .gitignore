@@ -1,0 +1,17 @@
+r3live_bag/degenerate_seq_01.bag
+r3live_output_c++
+r3live_output_c++_frontend
+r3live_output_python
+r3live_output_python_lio
+r3live_output_python_vio
+r3live_bag/degenerate_seq_01.bag
+r3live_output_c++
+r3live_output_c++_frontend
+r3live_output_python
+r3live_output_python_lio
+r3live_output_python_vio
+__pycache__/
+*.py[cod]
+*.so
+*.log
+

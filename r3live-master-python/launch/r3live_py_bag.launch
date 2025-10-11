@@ -1,0 +1,34 @@
+<launch>
+    <!-- 参数：配置文件路径，可指向 C++ 目录下的 YAML -->
+    <arg name="config_file" default="$(find r3live_master_python)/../r3live-master-C++/config/r3live_config.yaml" />
+
+    <!-- 输出目录（默认写入 ~/r3live_output，可在命令行覆盖） -->
+    <arg name="log_dir" default="$(env HOME)/r3live_output" />
+
+    <!-- 话题（可根据实际 rosbag/设备调整） -->
+    <arg name="imu_topic" default="/livox/imu" />
+    <arg name="cloud_topic" default="/laser_cloud_flat" />
+    <arg name="image_topic" default="/camera/image_color" />
+
+    <!-- LIO 映射节点（Python） -->
+    <node pkg="r3live_master_python" type="run_mapping_node.py" name="r3live_py_mapping" output="screen">
+        <param name="config_file" value="$(arg config_file)" />
+        <param name="imu_topic" value="$(arg imu_topic)" />
+        <param name="cloud_topic" value="$(arg cloud_topic)" />
+        <param name="log_dir" value="$(arg log_dir)" />
+        <param name="record_offline_map" value="true" />
+    </node>
+
+    <!-- VIO 节点（Python）可选启动 -->
+    <arg name="run_vio" default="false" />
+    <group if="$(arg run_vio)">
+        <node pkg="r3live_master_python" type="run_vio_node.py" name="r3live_py_vio" output="screen">
+            <param name="config_file" value="$(arg config_file)" />
+            <param name="imu_topic" value="$(arg imu_topic)" />
+            <param name="image_topic" value="$(arg image_topic)" />
+            <param name="log_dir" value="$(arg log_dir)" />
+            <param name="record_offline_map" value="true" />
+            <param name="lio_log_append" value="true" />
+        </node>
+    </group>
+</launch>
